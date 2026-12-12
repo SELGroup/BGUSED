@@ -45,7 +45,7 @@ To run multiple English blocks, list their IDs after `--block_list`.
 python main.py --dataset Event2012 --block_list 1 2 3
 ~~~
 
-The supplied attribute caches let you run both examples without an API key. On the first run, Sentence Transformers downloads the text encoder if needed and saves the post embeddings for reuse. English blocks use `all-MiniLM-L6-v2` and French blocks use `distiluse-base-multilingual-cased-v1`.
+On the first run, Sentence Transformers downloads the text encoder if needed and saves the post embeddings for reuse. English blocks use `all-MiniLM-L6-v2` and French blocks use `distiluse-base-multilingual-cased-v1`.
 
 ## Evaluation
 

@@ -4,8 +4,6 @@
 
 Accepted to **AAAI 2027 · Main Track**
 
-Xihang Meng, Hao Peng, Yiming Wang, Yanmin Liu, Kangli Zi, Li Sun, Zhifeng Hao, Kongjing Gu, and Philip S. Yu
-
 BGUSED groups social media posts into events without requiring labeled training data or the true number of events. It connects posts through the attributes they share, such as people, places, and hashtags.
 
 ## Framework

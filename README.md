@@ -10,8 +10,6 @@ BGUSED groups social media posts into events without requiring labeled training 
 
 [![BGUSED builds a weighted post–attribute graph, passes messages in both directions, and learns event assignments using reconstruction, structural entropy, and regularization losses.](assets/bgused-framework.png)](assets/bgused-framework.png)
 
-*Figure 2 from the paper. Click the diagram to view it at full resolution.*
-
 1. **Construct the graph.** A language model identifies attributes in each post and scores their importance. BGUSED combines these scores with semantic similarity to weight post–attribute links.
 2. **Exchange messages.** Attributes aggregate information from their incident posts and pass it back to the posts. This lets posts with different wording share context.
 3. **Discover events.** The model learns soft event assignments by minimizing differentiable bipartite graph structural entropy alongside link reconstruction and assignment regularization losses.

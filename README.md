@@ -46,15 +46,3 @@ python main.py --dataset Event2012 --block_list 1 2 3
 ~~~
 
 On the first run, Sentence Transformers downloads the text encoder if needed and saves the post embeddings for reuse. English blocks use `all-MiniLM-L6-v2` and French blocks use `distiluse-base-multilingual-cased-v1`.
-
-## Evaluation
-
-By default, each block runs with three randomly sampled seeds. The program prints NMI, AMI, and ARI for each seed, followed by the mean and sample standard deviation. It also reports the number of predicted events. The parameter `--_K` sets the maximum number of assignment categories. The model can use fewer categories.
-
-To search 12 configurations on a single block, run the following command.
-
-~~~bash
-python main.py --dataset Event2018 --block_list 1 --h_values 128 256 512 --K_values 64 128 --importance_threshold_values 0 50 --search_workers 1
-~~~
-
-The search ranks configurations by mean NMI, breaking ties by mean AMI and then mean ARI. These rankings use the block's ground-truth labels for model selection.

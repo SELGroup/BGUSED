@@ -1,5 +1,3 @@
-"""Fixed incidence data shared across all training epochs of a block."""
-
 import numpy as np
 import torch
 import torch.nn.functional as F
@@ -7,7 +5,6 @@ import torch.nn.functional as F
 
 class BlockGraph:
     def __init__(self, posts, attrs, edges, weights, device):
-        # Match dense assignment for repeated (post, attribute) pairs: last wins.
         vertex = np.concatenate(edges).astype(np.int64, copy=False)
         edge = np.repeat(np.arange(len(edges), dtype=np.int64), list(map(len, edges)))
         weight = np.concatenate(weights).astype(np.float32, copy=False)
@@ -20,7 +17,6 @@ class BlockGraph:
         self.edge = torch.as_tensor(edge, device=device)
         self.w = torch.as_tensor(weight[:, None], device=device)
 
-        # Self-loops participate in message passing only.
         mask = edge < attrs
         v, e, w = vertex[mask], edge[mask], weight[mask]
         self.attrs = attrs
@@ -48,14 +44,12 @@ class BlockGraph:
         self.volume = self.dv.sum()
 
     def negatives(self, steps, seed):
-        """Sample without replacement per epoch, in bounded batches."""
         rng = np.random.default_rng(seed)
         for start in range(0, steps, 32):
             size = min(32, steps - start)
             ranks = np.stack([rng.choice(self.population, self.nneg, replace=False, shuffle=False)
                               for _ in range(size)])
             ranks = torch.as_tensor(ranks, dtype=torch.long, device=self.positive.device)
-            # Skip occupied positions when mapping complement ranks to flat IDs.
             yield from (ranks + torch.searchsorted(self.boundaries, ranks, right=True)).unbind()
 
     def reconstruction(self, z, he, negative):
@@ -69,7 +63,6 @@ class BlockGraph:
     def entropy(self, c):
         if not self.ht.size(0):
             return c.sum() * 0.0
-        # Reassociate (C @ C.T) @ dv to avoid the posts-by-posts matrix.
         vc = c.T @ self.dv
         parent = c @ vc
         valid = (self.dv > 0) & (parent > 0)
